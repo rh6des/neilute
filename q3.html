@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Question 3</title>
+<style>
+body {
+  background: linear-gradient(to bottom, #ffd6e8, #fff0f5);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#card { text-align: center; }
+
+button {
+  display: block;
+  margin: 10px auto;
+  font-size: 1.2em;
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<div id="card">
+<h2>What song reminds me of you?</h2>
+
+<button onclick="answer(false)">Birthday sex</button>
+<button onclick="answer(false)">Any BP song</button>
+<button onclick="answer(false)">Fortnite theme song</button>
+<button onclick="answer(true)">Ecstasy</button>
+</div>
+
+<script>
+function answer(correct) {
+  let score = Number(localStorage.getItem("score"));
+  if (correct) score++;
+  localStorage.setItem("score", score);
+  window.location.href = "q4.html";
+}
+</script>
+</body>
+</html>

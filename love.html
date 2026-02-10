@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You</title>
+<style>
+body {
+  background: linear-gradient(to bottom, #ffd6e8, #fff0f5);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#card {
+  text-align: center;
+  max-width: 700px;
+}
+
+p {
+  font-size: 1.6em;
+  color: #d6336c;
+}
+
+button {
+  margin-top: 40px;
+  font-size: 1.3em;
+  padding: 12px 30px;
+  border-radius: 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<div id="card">
+  <p>
+    Neila, From the moment I met you, my world became brighter, warmer, and filled with love.
+    Every day with you feels like a gift, and I’m so grateful for your laugh, your kindness,
+    and the way you make me feel safe and happy. I love you more than words can say. I love every
+    little tiny bit about you (quite literally little), your perfect eyes, your cute personality
+    The way you look at me like nobody else does, our cute little dates (cheap but memorable),
+    and just all of the above. I wouldnt change any of it because I see you and only you baby, and
+    I honestly don't know what I would do without my cute little 154cm smurf by my side. I'm so
+    happy to be able to have the chance to spend Valentines day with you, its going to be so fun
+    going to that unique zoo with you, to the chinese resteraunt and just getting to be with you
+    the entire day is enough for me. I couldn't have asked for better and I really hope you enjoy
+    that day as much as I certainly will.
+
+    The next page is a quiz, that will test your love and knowledge in our relationship, along with
+    A couple of cute, small but memorable questions I pray you'll get right (or else), like I said,
+    I don't know what I would do without you, I love you and i wish you the best of luck.💖
+  </p>
+
+  <button onclick="startQuiz()">The quiz</button>
+</div>
+
+<script>
+function startQuiz() {
+  localStorage.setItem("score", 0);
+  window.location.href = "q1.html";
+}
+</script>
+
+</body>
+</html>

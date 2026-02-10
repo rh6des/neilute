@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #ffd6e8, #fff0f5);
+  font-family: Arial, sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#card {
+  text-align: center;
+}
+
+h1 { 
+  color: #d6336c; 
+  font-size: 3em; 
+}
+
+h2 { 
+  color: #ff5c8a; 
+  font-weight: normal; 
+}
+
+button {
+  font-size: 1.5em;
+  padding: 12px 30px;
+  margin: 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+#yesBtn { 
+  background: #ff4d6d; 
+  color: white; 
+}
+
+#noContainer {
+  display: inline-block;
+  position: relative;
+}
+
+#noBtn {
+  background: #aaa;
+  color: white;
+}
+
+#heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  display: none;
+  pointer-events: none;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="card">
+  <h1>Will you be my Valentine Neila? 💘</h1>
+  <h2>(Click no first)</h2>
+
+  <button id="yesBtn" onclick="goToLove()">Yes 💖</button>
+
+  <div id="noContainer">
+    <button id="noBtn" onclick="growHeart()">No 💔</button>
+    <div id="heart">❤️</div>
+  </div>
+</div>
+
+<script>
+let size = 20;
+
+function goToLove() {
+  window.location.href = "love.html";
+}
+
+function growHeart() {
+  const heart = document.getElementById("heart");
+  const noBtn = document.getElementById("noBtn");
+
+  heart.style.display = "block";
+  size += 20;
+  heart.style.fontSize = size + "px";
+
+  if (size > noBtn.offsetWidth || size > noBtn.offsetHeight) {
+    noBtn.disabled = true;
+    noBtn.style.opacity = "0.3";
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>

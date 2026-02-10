@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Question 2</title>
+<style>
+body {
+  background: linear-gradient(to bottom, #ffd6e8, #fff0f5);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#card { text-align: center; }
+
+button {
+  display: block;
+  margin: 10px auto;
+  font-size: 1.2em;
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<div id="card">
+<h2>Which out of all of these are my favourite?</h2>
+
+<button onclick="answer(false)">Curry</button>
+<button onclick="answer(true)">Sweet chili chicken</button>
+<button onclick="answer(false)">Kebab</button>
+<button onclick="answer(false)">McDonalds</button>
+</div>
+
+<script>
+function answer(correct) {
+  let score = Number(localStorage.getItem("score"));
+  if (correct) score++;
+  localStorage.setItem("score", score);
+  window.location.href = "q3.html";
+}
+</script>
+</body>
+</html>

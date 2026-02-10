@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Question 1</title>
+<style>
+body {
+  background: linear-gradient(to bottom, #ffd6e8, #fff0f5);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#card { text-align: center; }
+
+button {
+  display: block;
+  margin: 10px auto;
+  font-size: 1.2em;
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<div id="card">
+<h2>Which day did I ask you to be my girlfriend?</h2>
+
+<button onclick="answer(true)">6th September</button>
+<button onclick="answer(false)">8th September</button>
+<button onclick="answer(false)">4th September</button>
+<button onclick="answer(false)">3rd September</button>
+</div>
+
+<script>
+function answer(correct) {
+  let score = Number(localStorage.getItem("score"));
+  if (correct) score++;
+  localStorage.setItem("score", score);
+  window.location.href = "q2.html";
+}
+</script>
+</body>
+</html>
